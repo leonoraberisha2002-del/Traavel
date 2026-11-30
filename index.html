@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlasi Global • 195 Shtete</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      padding-bottom: 84px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #0f172a;
+      padding: 14px 16px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .card {
+      background: #162033;
+      border: 1px solid #263552;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-blue { background: #0284c7; color: #ffffff; }
+    .btn-light { background: #e2e8f0; color: #0f172a; }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+    }
+    .chip {
+      border: 1px solid #334155;
+      background: #162033;
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+    .badge {
+      display: inline-block;
+      background: #1e3a8a;
+      color: #93c5fd;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .cat-pill {
+      display: inline-block;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #1e3a8a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 5px;
+    }
+    .city-header {
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 14px 0 8px;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .progress-wrap {
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #3b82f6;
+      transition: width 0.2s ease;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn.active-vis {
+      background: #0d9488;
+      border-color: #0d9488;
+      color: #ffffff;
+    }
+    .icon-btn.active-fav {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #ffffff;
+    }
+    .calc-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      border-top: 1px solid #1e293b;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 35;
+    }
+    .bottom-nav button {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 2px;
+      cursor: pointer;
+    }
+    .bottom-nav button.active { color: #38bdf8; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="row-between">
+      <div>
+        <h1 style="margin:0;font-size:19px;color:#ffffff;">Atlasi Global <span style="color:#38bdf8;font-size:14px;" id="u-total-states-badge">195 Shtete</span></h1>
+      </div>
+      <button class="btn btn-light" style="padding:6px 10px;" onclick="copySummary()">Kopjo</button>
+    </div>
+    <div class="row-flex" style="margin-top:10px;">
+      <span class="chip" id="u-chip-vis">Të vizituara: 0</span>
+      <span class="chip" id="u-chip-countries">Shtete me vizita: 0 / 195</span>
+      <span class="chip" id="u-chip-fav">Të preferuara: 0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="chip-row" id="u-continents"></div>
+
+    <div id="u-main-explorer">
+      <div class="card">
+        <label class="label" for="u-country-search">KËRKO SHTETIN (NGA 195 SHTETE)</label>
+        <input id="u-country-search" type="text" placeholder="Shkruaj emrin e shtetit (p.sh. Kosova, Shqipëria, Mali i Zi, Turqia, Finlanda...)" oninput="renderTravel()" />
+
+        <label class="label" for="u-country">ZGJEDH SHTETIN</label>
+        <select id="u-country" onchange="onCountryChange()"></select>
+
+        <label class="label" for="u-city-filter">ZGJEDH QYTETIN / ZONËN</label>
+        <select id="u-city-filter" onchange="renderTravel()"><option value="ALL">Të gjitha qytetet</option></select>
+
+        <label class="label" for="u-cat-filter">LLOJI I VENDIT</label>
+        <select id="u-cat-filter" onchange="renderTravel()">
+          <option value="ALL">Të gjitha llojet</option>
+          <option value="Lumë / Ujëvarë / Liqen">Lumë / Ujëvarë / Liqen</option>
+          <option value="Park / Natyrë">Park / Natyrë</option>
+          <option value="Kala / Monument / Histori">Kala / Monument / Histori</option>
+          <option value="Xhami / Kishë / Manastir">Xhami / Kishë / Manastir</option>
+          <option value="Muzeu / Bibliotekë / Kulturë">Muzeu / Bibliotekë / Kulturë</option>
+          <option value="Plazh / Gjiri / Ishull">Plazh / Gjiri / Ishull</option>
+          <option value="Safari / Botë e Egër / Zoo">Safari / Botë e Egër / Zoo</option>
+          <option value="Lokal / Restorant / Fshat">Lokal / Restorant / Fshat</option>
+        </select>
+
+        <input id="u-search" type="text" placeholder="Kërko vend, qytet, ujëvarë, liqen, kala, xhami, muzeum..." oninput="renderTravel()" />
+      </div>
+
+      <div class="card" id="u-country-card"></div>
+
+      <div class="card">
+        <h3 style="margin-top:0;font-size:15px;">Shto Vend të Ri në këtë Shtet</h3>
+        <div class="row-flex">
+          <input id="u-new-city" type="text" placeholder="Qyteti / Zona" style="flex:1;" />
+          <select id="u-new-cat" style="flex:1;">
+            <option value="Lumë / Ujëvarë / Liqen">Lumë / Ujëvarë / Liqen</option>
+            <option value="Park / Natyrë">Park / Natyrë</option>
+            <option value="Kala / Monument / Histori">Kala / Monument / Histori</option>
+            <option value="Xhami / Kishë / Manastir">Xhami / Kishë / Manastir</option>
+            <option value="Muzeu / Bibliotekë / Kulturë">Muzeu / Bibliotekë / Kulturë</option>
+            <option value="Plazh / Gjiri / Ishull">Plazh / Gjiri / Ishull</option>
+            <option value="Safari / Botë e Egër / Zoo">Safari / Botë e Egër / Zoo</option>
+            <option value="Lokal / Restorant / Fshat">Lokal / Restorant / Fshat</option>
+          </select>
+        </div>
+        <input id="u-new-place" type="text" placeholder="Emri i vendit ose atraksionit" />
+        <button class="btn btn-blue" onclick="addPlace()">Shto Vend</button>
+      </div>
+
+      <div id="u-places-list"></div>
+    </div>
+
+    <div id="u-budget-view" style="display:none;">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:19px;">Kalkulatori i Udhëtimit &amp; Buxhetit</h2>
+        <p style="margin:0 0 12px;color:#94a3b8;font-size:13px;">Zgjidh nga cili shtet po nisesh, ku po shkon, sa ditë dhe vendos shumën tënde në Euro (€).</p>
+
+        <label class="label" for="calc-from">NGA CILI SHTET PO UDHËTON (NISJA)</label>
+        <select id="calc-from" onchange="calculateTripBudget()"></select>
+
+        <label class="label" for="calc-to">PËR KU PO UDHËTON (DESTINACIONI)</label>
+        <select id="calc-to" onchange="calculateTripBudget()"></select>
+
+        <div class="row-flex">
+          <div style="flex:1;">
+            <label class="label" for="calc-days">SA DITË QËNDRIM</label>
+            <input id="calc-days" type="number" min="1" value="5" oninput="calculateTripBudget()" />
+          </div>
+          <div style="flex:1;">
+            <label class="label" for="calc-amount">SHUMA JOTE E CAKTUAR (€)</label>
+            <input id="calc-amount" type="number" min="0" step="10" placeholder="Shkruaj shumën (p.sh. 650)" oninput="calculateTripBudget()" />
+          </div>
+        </div>
+
+        <div class="row-flex">
+          <div style="flex:1;">
+            <label class="label" for="calc-flight">TRANSPORTI / BILETA (€)</label>
+            <input id="calc-flight" type="number" min="0" step="10" placeholder="p.sh. 180" oninput="calculateTripBudget()" />
+          </div>
+          <div style="flex:1;">
+            <label class="label" for="calc-hotel">AKOMODIMI / HOTELI (€)</label>
+            <input id="calc-hotel" type="number" min="0" step="10" placeholder="p.sh. 200" oninput="calculateTripBudget()" />
+          </div>
+        </div>
+
+        <div id="calc-result" class="calc-box"></div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button id="utab-eksploro" class="active" onclick="setTravelTab('eksploro')">Eksploro</button>
+    <button id="utab-kosova" onclick="setTravelTab('kosova')">Nga Kosova</button>
+    <button id="utab-vizitat" onclick="setTravelTab('vizitat')">Vizitat</button>
+    <button id="utab-preferuar" onclick="setTravelTab('preferuar')">Preferuar</button>
+    <button id="utab-buxheti" onclick="setTravelTab('buxheti')">Buxheti</button>
+  </nav>
+
+  <script>
+    var STORAGE_KEY = "udhetimetAtlas195_v1";
+
+    var all195List = [
+      ["Afganistani", "Azi", "Kabul", "AFN", 45],
+      ["Afrika e Jugut", "Afrikë", "Pretoria / Cape Town", "ZAR", 95],
+      ["Shqipëria", "Evropë", "Tiranë", "ALL (L)", 55],
+      ["Algjeria", "Afrikë", "Algjer", "DZD", 55],
+      ["Andorra", "Evropë", "Andorra la Vella", "EUR (€)", 95],
+      ["Angola", "Afrikë", "Luanda", "AOA", 85],
+      ["Antigua dhe Barbuda", "Amerikë", "Saint John's", "XCD", 120],
+      ["Arabia Saudite", "Azi", "Riad", "SAR", 95],
+      ["Argjentina", "Amerikë", "Buenos Aires", "ARS", 75],
+      ["Armenia", "Azi", "Jerevan", "AMD", 55],
+      ["Australia", "Oqeani", "Kanberra", "AUD", 135],
+      ["Austria", "Evropë", "Vjenë", "EUR (€)", 100],
+      ["Azerbajxhani", "Azi", "Baku", "AZN", 60],
+      ["Bahamas", "Amerikë", "Nassau", "BSD", 145],
+      ["Bahreini", "Azi", "Manama", "BHD", 105],
+      ["Bangladeshi", "Azi", "Daka", "BDT", 40],
+      ["Barbadosi", "Amerikë", "Bridgetown", "BBD", 125],
+      ["Belgjika", "Evropë", "Bruksel", "EUR (€)", 105],
+      ["Belizi", "Amerikë", "Belmopan", "BZD", 85],
+      ["Benini", "Afrikë", "Porto-Novo", "XOF", 50],
+      ["Bjellorusia", "Evropë", "Minsk", "BYN", 55],
+      ["Bolivia", "Amerikë", "Sucre / La Paz", "BOB", 50],
+      ["Bosnja dhe Hercegovina", "Evropë", "Sarajevë", "BAM", 45],
+      ["Botsvana", "Afrikë", "Gaborone", "BWP", 110],
+      ["Brazili", "Amerikë", "Brasília", "BRL", 80],
+      ["Brunei", "Azi", "Bandar Seri Begawan", "BND", 85],
+      ["Bullgaria", "Evropë", "Sofje", "BGN", 55],
+      ["Burkina Faso", "Afrikë", "Uagadugu", "XOF", 45],
+      ["Burundi", "Afrikë", "Gitega", "BIF", 45],
+      ["Butani", "Azi", "Thimphu", "BTN", 120],
+      ["Çadi", "Afrikë", "N'Djamena", "XAF", 55],
+      ["Çekia", "Evropë", "Pragë", "CZK", 80],
+      ["Kili", "Amerikë", "Santiago", "CLP", 85],
+      ["Kina", "Azi", "Pekin", "CNY", 85],
+      ["Qiproja", "Evropë", "Nikozia", "EUR (€)", 85],
+      ["Kolumbia", "Amerikë", "Bogota", "COP", 65],
+      ["Komoret", "Afrikë", "Moroni", "KMF", 55],
+      ["Kongo", "Afrikë", "Brazzaville", "XAF", 65],
+      ["Koreja e Jugut", "Azi", "Seul", "KRW", 95],
+      ["Koreja e Veriut", "Azi", "Phenian", "KPW", 70],
+      ["Kosta Rika", "Amerikë", "San José", "CRC", 95],
+      ["Kroacia", "Evropë", "Zagreb", "EUR (€)", 85],
+      ["Kuba", "Amerikë", "Havana", "CUP", 70],
+      ["Danimarka", "Evropë", "Kopenhagë", "DKK", 130],
+      ["Dominika", "Amerikë", "Roseau", "XCD", 100],
+      ["Republika Dominikane", "Amerikë", "Santo Domingo", "DOP", 85],
+      ["Xhibuti", "Afrikë", "Xhibuti", "DJF", 75],
+      ["Ekuadori", "Amerikë", "Kuito", "USD ($)", 65],
+      ["Egjipti", "Afrikë", "Kajro", "EGP", 55],
+      ["El Salvadori", "Amerikë", "San Salvador", "USD ($)", 65],
+      ["Emiratet e Bashkuara Arabe", "Azi", "Abu Dabi", "AED", 125],
+      ["Eritrea", "Afrikë", "Asmara", "ERN", 55],
+      ["Estonia", "Evropë", "Talin", "EUR (€)", 85],
+      ["Eswatini", "Afrikë", "Mbabane", "SZL", 60],
+      ["Etiopia", "Afrikë", "Adis Abeba", "ETB", 55],
+      ["Fiji", "Oqeani", "Suva", "FJD", 105],
+      ["Filipinet", "Azi", "Manila", "PHP", 55],
+      ["Finlanda", "Evropë", "Helsinki", "EUR (€)", 135],
+      ["Franca", "Evropë", "Paris", "EUR (€)", 110],
+      ["Gaboni", "Afrikë", "Librevil", "XAF", 75],
+      ["Gambia", "Afrikë", "Banjul", "GMD", 50],
+      ["Gana", "Afrikë", "Akra", "GHS", 65],
+      ["Gjeorgjia", "Azi", "Tbilisi", "GEL", 55],
+      ["Gjermania", "Evropë", "Berlin", "EUR (€)", 95],
+      ["Grenada", "Amerikë", "Saint George's", "XCD", 110],
+      ["Greqia", "Evropë", "Athinë", "EUR (€)", 80],
+      ["Guatemala", "Amerikë", "Guatemala City", "GTQ", 65],
+      ["Guinea", "Afrikë", "Konakri", "GNF", 55],
+      ["Guinea-Bissau", "Afrikë", "Bissau", "XOF", 50],
+      ["Guinea Ekuatoriale", "Afrikë", "Malabo", "XAF", 75],
+      ["Guajana", "Amerikë", "Georgetown", "GYD", 75],
+      ["Haiti", "Amerikë", "Port-au-Prince", "HTG", 65],
+      ["Hondurasi", "Amerikë", "Tegucigalpa", "HNL", 60],
+      ["Hungaria", "Evropë", "Budapest", "HUF", 75],
+      ["India", "Azi", "Nju Delhi", "INR", 45],
+      ["Indonezia", "Azi", "Xhakarta", "IDR", 60],
+      ["Iraku", "Azi", "Bagdad", "IQD", 60],
+      ["Irani", "Azi", "Teheran", "IRR", 50],
+      ["Irlanda", "Evropë", "Dublin", "EUR (€)", 115],
+      ["Islanda", "Evropë", "Rejkjavik", "ISK", 155],
+      ["Izraeli", "Azi", "Jerusalem", "ILS", 125],
+      ["Italia", "Evropë", "Romë", "EUR (€)", 95],
+      ["Xhamajka", "Amerikë", "Kingston", "JMD", 105],
+      ["Japonia", "Azi", "Tokio", "JPY", 115],
+      ["Jordania", "Azi", "Aman", "JOD", 85],
+      ["Kamboxhia", "Azi", "Phnom Penh", "KHR", 50],
+      ["Kameruni", "Afrikë", "Jaunde", "XAF", 60],
+      ["Kanadaja", "Amerikë", "Otava", "CAD", 130],
+      ["Katari", "Azi", "Doha", "QAR", 120],
+      ["Kazakistani", "Azi", "Astana", "KZT", 60],
+      ["Kenia", "Afrikë", "Nairobi", "KES", 110],
+      ["Kirgistani", "Azi", "Bishkek", "KGS", 45],
+      ["Kiribati", "Oqeani", "Tarawa", "AUD", 85],
+      ["Kuvajti", "Azi", "Kuvajt", "KWD", 110],
+      ["Laosi", "Azi", "Vientiane", "LAK", 45],
+      ["Letonia", "Evropë", "Riga", "EUR (€)", 75],
+      ["Lesoto", "Afrikë", "Maseru", "LSL", 55],
+      ["Libani", "Azi", "Bejrut", "LBP", 75],
+      ["Liberia", "Afrikë", "Monrovia", "LRD", 60],
+      ["Libia", "Afrikë", "Tripoli", "LYD", 60],
+      ["Lihtenshtajni", "Evropë", "Vaduz", "CHF", 135],
+      ["Lituania", "Evropë", "Vilnius", "EUR (€)", 75],
+      ["Luksemburgu", "Evropë", "Luksemburg", "EUR (€)", 120],
+      ["Madagaskari", "Afrikë", "Antananarivo", "MGA", 55],
+      ["Malavi", "Afrikë", "Lilongwe", "MWK", 50],
+      ["Malajzia", "Azi", "Kuala Lumpur", "MYR", 60],
+      ["Maldivet", "Azi", "Malé", "MVR", 150],
+      ["Mali", "Afrikë", "Bamako", "XOF", 50],
+      ["Malta", "Evropë", "Valeta", "EUR (€)", 85],
+      ["Maroku", "Afrikë", "Rabat", "MAD", 60],
+      ["Ishujt Marshall", "Oqeani", "Majuro", "USD ($)", 95],
+      ["Mauritania", "Afrikë", "Nouakchott", "MRU", 55],
+      ["Mauritius", "Afrikë", "Port Louis", "MUR", 95],
+      ["Meksika", "Amerikë", "Mexico City", "MXN", 75],
+      ["Mikronezia", "Oqeani", "Palikir", "USD ($)", 90],
+      ["Moldavia", "Evropë", "Kishinau", "MDL", 50],
+      ["Monako", "Evropë", "Monako", "EUR (€)", 165],
+      ["Mongolia", "Azi", "Ulan Bator", "MNT", 60],
+      ["Mali i Zi", "Evropë", "Podgorica", "EUR (€)", 65],
+      ["Mozambiku", "Afrikë", "Maputo", "MZN", 60],
+      ["Mianmari", "Azi", "Naypyidaw", "MMK", 45],
+      ["Namibia", "Afrikë", "Windhoek", "NAD", 85],
+      ["Nauru", "Oqeani", "Yaren", "AUD", 85],
+      ["Nepali", "Azi", "Katmandu", "NPR", 45],
+      ["Nikaragua", "Amerikë", "Managua", "NIO", 55],
+      ["Nigeri", "Afrikë", "Niamey", "XOF", 50],
+      ["Nigeria", "Afrikë", "Abuja", "NGN", 65],
+      ["Norvegjia", "Evropë", "Oslo", "NOK", 140],
+      ["Zelanda e Re", "Oqeani", "Uellington", "NZD", 125],
+      ["Holanda", "Evropë", "Amsterdam", "EUR (€)", 110],
+      ["Maqedonia e Veriut", "Evropë", "Shkup", "MKD", 45],
+      ["Omani", "Azi", "Muskat", "OMR", 95],
+      ["Pakistani", "Azi", "Islamabad", "PKR", 45],
+      ["Palau", "Oqeani", "Ngerulmud", "USD ($)", 110],
+      ["Palestina", "Azi", "Ramallah / Jerusalemi Lindor", "ILS", 75],
+      ["Panamaja", "Amerikë", "Panama City", "PAB", 85],
+      ["Papua Guinea e Re", "Oqeani", "Port Moresby", "PGK", 90],
+      ["Paraguai", "Amerikë", "Asunción", "PYG", 55],
+      ["Peruja", "Amerikë", "Lima", "PEN", 70],
+      ["Polonia", "Evropë", "Varshavë", "PLN", 70],
+      ["Portugalia", "Evropë", "Lisbonë", "EUR (€)", 85],
+      ["Republika e Afrikës Qendrore", "Afrikë", "Bangui", "XAF", 55],
+      ["Republika Demokratike e Kongos", "Afrikë", "Kinshasa", "CDF", 65],
+      ["Rumania", "Evropë", "Bukuresht", "RON", 65],
+      ["Rusia", "Evropë", "Moskë", "RUB", 75],
+      ["Ruanda", "Afrikë", "Kigali", "RWF", 75],
+      ["Saint Kitts dhe Nevis", "Amerikë", "Basseterre", "XCD", 115],
+      ["Saint Lucia", "Amerikë", "Castries", "XCD", 115],
+      ["Saint Vincent dhe Grenadinet", "Amerikë", "Kingstown", "XCD", 105],
+      ["Samoa", "Oqeani", "Apia", "WST", 85],
+      ["San Marino", "Evropë", "San Marino", "EUR (€)", 95],
+      ["Sao Tome dhe Principe", "Afrikë", "São Tomé", "STN", 70],
+      ["Senegali", "Afrikë", "Dakar", "XOF", 65],
+      ["Serbia", "Evropë", "Beograd", "RSD", 55],
+      ["Seychelles", "Afrikë", "Victoria", "SCR", 140],
+      ["Sierra Leone", "Afrikë", "Freetown", "SLL", 55],
+      ["Singapori", "Azi", "Singapor", "SGD", 135],
+      ["Siria", "Azi", "Damask", "SYP", 50],
+      ["Sllovakia", "Evropë", "Bratisllavë", "EUR (€)", 75],
+      ["Sllovenia", "Evropë", "Lubjanë", "EUR (€)", 85],
+      ["Ishujt Solomon", "Oqeani", "Honiara", "SBD", 85],
+      ["Somalia", "Afrikë", "Mogadishu", "SOS", 55],
+      ["Spanja", "Evropë", "Madrid", "EUR (€)", 90],
+      ["Sri Lanka", "Azi", "Colombo", "LKR", 55],
+      ["Sudani", "Afrikë", "Kartum", "SDG", 50],
+      ["Sudani i Jugut", "Afrikë", "Juba", "SSP", 60],
+      ["Suedia", "Evropë", "Stokholm", "SEK", 120],
+      ["Zvicra", "Evropë", "Bernë", "CHF", 135],
+      ["Surinami", "Amerikë", "Paramaribo", "SRD", 70],
+      ["Tajlanda", "Azi", "Bangkok", "THB", 55],
+      ["Tanzania", "Afrikë", "Dodoma", "TZS", 120],
+      ["Taxhikistani", "Azi", "Dushanbe", "TJS", 45],
+      ["Timori Lindor", "Azi", "Dili", "USD ($)", 65],
+      ["Togo", "Afrikë", "Lomé", "XOF", 50],
+      ["Tonga", "Oqeani", "Nuku'alofa", "TOP", 85],
+      ["Trinidad dhe Tobago", "Amerikë", "Port of Spain", "TTD", 100],
+      ["Tunizia", "Afrikë", "Tunis", "TND", 55],
+      ["Turqia", "Evropë", "Ankara", "TRY (₺)", 65],
+      ["Turkmenistani", "Azi", "Ashgabat", "TMT", 60],
+      ["Tuvalu", "Oqeani", "Funafuti", "AUD", 85],
+      ["Uganda", "Afrikë", "Kampala", "UGX", 65],
+      ["Ukraina", "Evropë", "Kiev", "UAH", 50],
+      ["Uruguai", "Amerikë", "Montevideo", "UYU", 85],
+      ["Uzbekistani", "Azi", "Tashkent", "UZS", 50],
+      ["SHBA", "Amerikë", "Uashington, D.C.", "USD ($)", 145],
+      ["Vanuatu", "Oqeani", "Port Vila", "VUV", 95],
+      ["Vatikani", "Evropë", "Vatikani", "EUR (€)", 95],
+      ["Venezuela", "Amerikë", "Karakas", "VES", 65],
+      ["Vietnami", "Azi", "Hanoi", "VND", 50],
+      ["Jemeni", "Azi", "Sana'a", "YER", 50],
+      ["Zambia", "Afrikë", "Lusaka", "ZMW", 95],
+      ["Zimbabveja", "Afrikë", "Harare", "USD ($)", 95],
+      ["Kosova", "Evropë", "Prishtinë", "EUR (€)", 35]
+    ];
+
+    var detailedCountries = {
+      "Kosova": {
+        kosovoNote: "Udhëtim lokal brenda Kosovës: me veturë ose linja të rregullta ndërurbane nga Prishtina, Prizreni, Peja, Gjakova, Ferizaj, Mitrovica dhe Gjilani.",
+        places: [
+          // Prizren
+          { city: "Prizren", cat: "Kala / Monument / Histori", name: "Kalaja e Prizrenit", visited: false, fav: true },
+          { city: "Prizren", cat: "Lokal / Restorant / Fshat", name: "Shadërvani", visited: false, fav: true },
+          { city: "Prizren", cat: "Xhami / Kishë / Manastir", name: "Xhamia e Sinan Pashës", visited: false, fav: false },
+          { city: "Prizren", cat: "Muzeu / Bibliotekë / Kulturë", name: "Kompleksi i Lidhjes Shqiptare të Prizrenit", visited: false, fav: false },
+          { city: "Prizren", cat: "Kala / Monument / Histori", name: "Ura e Gurit", visited: false, fav: false },
+          { city: "Prizren", cat: "Kala / Monument / Histori", name: "Hamami i Gazi Mehmet Pashës", visited: false, fav: false },
+          { city: "Prizren", cat: "Xhami / Kishë / Manastir", name: "Kisha e Shën Premtes", visited: false, fav: false },
+          { city: "Prizren", cat: "Xhami / Kishë / Manastir", name: "Kisha e Shën Shpëtimtarit", visited: false, fav: false },
+          { city: "Prizren", cat: "Park / Natyrë", name: "Kompleksi i Marashit", visited: false, fav: false },
+          { city: "Prizren", cat: "Lumë / Ujëvarë / Liqen", name: "Gryka e Lumbardhit", visited: false, fav: false },
+          { city: "Prizren", cat: "Park / Natyrë", name: "Prevalla", visited: false, fav: true },
+          { city: "Prizren", cat: "Park / Natyrë", name: "Brezovica", visited: false, fav: false },
+          { city: "Prizren", cat: "Lokal / Restorant / Fshat", name: "Fshati Brod dhe malet e Sharrit", visited: false, fav: false },
+
+          // Pejë dhe Rugovë
+          { city: "Pejë dhe Rugovë", cat: "Park / Natyrë", name: "Gryka e Rugovës", visited: false, fav: true },
+          { city: "Pejë dhe Rugovë", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Leqinatit", visited: false, fav: true },
+          { city: "Pejë dhe Rugovë", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Drinit të Bardhë", visited: false, fav: false },
+          { city: "Pejë dhe Rugovë", cat: "Park / Natyrë", name: "Shpella e Radavcit", visited: false, fav: false },
+          { city: "Pejë dhe Rugovë", cat: "Xhami / Kishë / Manastir", name: "Patriarkana e Pejës", visited: false, fav: false },
+          { city: "Pejë dhe Rugovë", cat: "Park / Natyrë", name: "Via Ferrata", visited: false, fav: false },
+          { city: "Pejë dhe Rugovë", cat: "Park / Natyrë", name: "Bjeshkët e Nemuna", visited: false, fav: false },
+          { city: "Pejë dhe Rugovë", cat: "Lokal / Restorant / Fshat", name: "Fshati Bogë", visited: false, fav: false },
+          { city: "Pejë dhe Rugovë", cat: "Lokal / Restorant / Fshat", name: "Kuqishta", visited: false, fav: false },
+          { city: "Pejë dhe Rugovë", cat: "Park / Natyrë", name: "Gjeravica", visited: false, fav: false },
+
+          // Gjakovë
+          { city: "Gjakovë", cat: "Kala / Monument / Histori", name: "Çarshia e Madhe", visited: false, fav: true },
+          { city: "Gjakovë", cat: "Xhami / Kishë / Manastir", name: "Xhamia e Hadumit", visited: false, fav: false },
+          { city: "Gjakovë", cat: "Kala / Monument / Histori", name: "Kulla e Abdullah Pashë Drenit", visited: false, fav: false },
+          { city: "Gjakovë", cat: "Kala / Monument / Histori", name: "Ura e Tabakut", visited: false, fav: false },
+          { city: "Gjakovë", cat: "Kala / Monument / Histori", name: "Ura e Terezive", visited: false, fav: false },
+          { city: "Gjakovë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Etnografik", visited: false, fav: false },
+          { city: "Gjakovë", cat: "Park / Natyrë", name: "Kodra e Çabratit", visited: false, fav: false },
+          { city: "Gjakovë", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Radoniqit", visited: false, fav: false },
+
+          // Prishtinë dhe rrethinë
+          { city: "Prishtinë dhe rrethinë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Biblioteka Kombëtare", visited: false, fav: false },
+          { city: "Prishtinë dhe rrethinë", cat: "Xhami / Kishë / Manastir", name: "Katedralja Nënë Tereza", visited: false, fav: false },
+          { city: "Prishtinë dhe rrethinë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Kombëtar", visited: false, fav: false },
+          { city: "Prishtinë dhe rrethinë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Etnologjik", visited: false, fav: false },
+          { city: "Prishtinë dhe rrethinë", cat: "Park / Natyrë", name: "Parku i Gërmisë", visited: false, fav: false },
+          { city: "Prishtinë dhe rrethinë", cat: "Safari / Botë e Egër / Zoo", name: "Bear Sanctuary Prishtina", visited: false, fav: true },
+          { city: "Prishtinë dhe rrethinë", cat: "Kala / Monument / Histori", name: "Parku Arkeologjik Ulpiana", visited: false, fav: false },
+          { city: "Prishtinë dhe rrethinë", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Graçanicës", visited: false, fav: false },
+          { city: "Prishtinë dhe rrethinë", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Badocit", visited: false, fav: false },
+          { city: "Prishtinë dhe rrethinë", cat: "Park / Natyrë", name: "Shpella e Gadimes", visited: false, fav: false },
+
+          // Destinacione të tjera
+          { city: "Destinacione të tjera", cat: "Lumë / Ujëvarë / Liqen", name: "Mirusha – ujëvarat dhe liqenet", visited: false, fav: true },
+          { city: "Destinacione të tjera", cat: "Xhami / Kishë / Manastir", name: "Deçan – Manastiri i Deçanit dhe natyra", visited: false, fav: false },
+          { city: "Destinacione të tjera", cat: "Kala / Monument / Histori", name: "Novobërdë – Kalaja mesjetare", visited: false, fav: false },
+          { city: "Destinacione të tjera", cat: "Kala / Monument / Histori", name: "Prekaz – Kompleksi Memorial Adem Jashari", visited: false, fav: false },
+          { city: "Destinacione të tjera", cat: "Kala / Monument / Histori", name: "Vushtrri – Kalaja dhe Ura e Gurit", visited: false, fav: false },
+          { city: "Destinacione të tjera", cat: "Muzeu / Bibliotekë / Kulturë", name: "Mitrovicë – Muzeu i Trepçës", visited: false, fav: false },
+          { city: "Destinacione të tjera", cat: "Lokal / Restorant / Fshat", name: "Dragash – malet dhe fshatrat e Sharrit", visited: false, fav: false },
+          { city: "Destinacione të tjera", cat: "Lokal / Restorant / Fshat", name: "Rahovec – vreshtat dhe kantinat e verës", visited: false, fav: false },
+          { city: "Destinacione të tjera", cat: "Lumë / Ujëvarë / Liqen", name: "Nerodime – bifurkacioni i lumit", visited: false, fav: false },
+          { city: "Destinacione të tjera", cat: "Park / Natyrë", name: "Shala e Bajgorës – peizazhet malore", visited: false, fav: false }
+        ]
+      },
+
+      "Shqipëria": {
+        kosovoNote: "Akses i shpejtë me autobus ose veturë përmes Rrugës së Kombit (Prishtinë–Tiranë / Shkodër / Durrës).",
+        places: [
+          // 1. TIRANË
+          { city: "1. Tiranë", cat: "Kala / Monument / Histori", name: "Sheshi Skënderbej", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Xhami / Kishë / Manastir", name: "Xhamia e Et'hem Beut", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Kala / Monument / Histori", name: "Kulla e Sahatit", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Bunk'Art 1", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Bunk'Art 2", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Shtëpia e Gjetheve", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Kala / Monument / Histori", name: "Piramida e Tiranës", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Lumë / Ujëvarë / Liqen", name: "Parku i Madh dhe Liqeni Artificial", visited: false, fav: true },
+          { city: "1. Tiranë", cat: "Park / Natyrë", name: "Teleferiku Dajti Ekspres", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Park / Natyrë", name: "Mali i Dajtit", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Kala / Monument / Histori", name: "Kalaja e Petrelës", visited: false, fav: false },
+          { city: "1. Tiranë", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Bovillës", visited: false, fav: true },
+          { city: "1. Tiranë", cat: "Park / Natyrë", name: "Shpella e Pëllumbasit", visited: false, fav: false },
+
+          // 2. KRUJË
+          { city: "2. Krujë", cat: "Kala / Monument / Histori", name: "Kalaja e Krujës", visited: false, fav: false },
+          { city: "2. Krujë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu i Skënderbeut", visited: false, fav: false },
+          { city: "2. Krujë", cat: "Lokal / Restorant / Fshat", name: "Pazari i Vjetër", visited: false, fav: false },
+          { city: "2. Krujë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Etnografik", visited: false, fav: false },
+          { city: "2. Krujë", cat: "Xhami / Kishë / Manastir", name: "Teqeja e Sari Salltikut", visited: false, fav: false },
+
+          // 3. SHKODËR
+          { city: "3. Shkodër", cat: "Kala / Monument / Histori", name: "Kalaja e Rozafës", visited: false, fav: true },
+          { city: "3. Shkodër", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Shkodrës", visited: false, fav: false },
+          { city: "3. Shkodër", cat: "Kala / Monument / Histori", name: "Ura e Mesit", visited: false, fav: false },
+          { city: "3. Shkodër", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Marubi", visited: false, fav: false },
+          { city: "3. Shkodër", cat: "Lokal / Restorant / Fshat", name: "Pedonalja e Shkodrës", visited: false, fav: false },
+          { city: "3. Shkodër", cat: "Xhami / Kishë / Manastir", name: "Katedralja e Shën Shtjefnit", visited: false, fav: false },
+          { city: "3. Shkodër", cat: "Lokal / Restorant / Fshat", name: "Shiroka", visited: false, fav: false },
+          { city: "3. Shkodër", cat: "Lokal / Restorant / Fshat", name: "Zogaj", visited: false, fav: false },
+
+          // 4. THETH DHE ALPET SHQIPTARE
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Park / Natyrë", name: "Parku Kombëtar i Thethit", visited: false, fav: true },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Xhami / Kishë / Manastir", name: "Kisha e Thethit", visited: false, fav: false },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Grunasit", visited: false, fav: true },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Lumë / Ujëvarë / Liqen", name: "Syri i Kaltër i Thethit", visited: false, fav: true },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Park / Natyrë", name: "Kanioni i Grunasit", visited: false, fav: false },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Park / Natyrë", name: "Qafa e Valbonës", visited: false, fav: false },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Park / Natyrë", name: "Lugina e Valbonës", visited: false, fav: true },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Lumë / Ujëvarë / Liqen", name: "Lumi i Shalës", visited: false, fav: true },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Komanit", visited: false, fav: false },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Lumë / Ujëvarë / Liqen", name: "Trageti i Komanit", visited: false, fav: false },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Lokal / Restorant / Fshat", name: "Vermosh", visited: false, fav: false },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Lokal / Restorant / Fshat", name: "Tamara", visited: false, fav: false },
+          { city: "4. Theth dhe Alpet Shqiptare", cat: "Park / Natyrë", name: "Lugina e Cemit", visited: false, fav: false },
+
+          // 5. DURRËS
+          { city: "5. Durrës", cat: "Kala / Monument / Histori", name: "Amfiteatri Romak", visited: false, fav: false },
+          { city: "5. Durrës", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Arkeologjik", visited: false, fav: false },
+          { city: "5. Durrës", cat: "Kala / Monument / Histori", name: "Kulla Veneciane", visited: false, fav: false },
+          { city: "5. Durrës", cat: "Kala / Monument / Histori", name: "Vila Mbretërore", visited: false, fav: false },
+          { city: "5. Durrës", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Durrësit", visited: false, fav: false },
+          { city: "5. Durrës", cat: "Plazh / Gjiri / Ishull", name: "Kepi i Rodonit", visited: false, fav: false },
+          { city: "5. Durrës", cat: "Xhami / Kishë / Manastir", name: "Kisha e Shën Ndoit", visited: false, fav: false },
+          { city: "5. Durrës", cat: "Kala / Monument / Histori", name: "Kalaja e Bashtovës", visited: false, fav: false },
+          { city: "5. Durrës", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Gjeneralit", visited: false, fav: false },
+
+          // 6. BERAT
+          { city: "6. Berat", cat: "Kala / Monument / Histori", name: "Kalaja e Beratit", visited: false, fav: true },
+          { city: "6. Berat", cat: "Lokal / Restorant / Fshat", name: "Lagjja Mangalem", visited: false, fav: false },
+          { city: "6. Berat", cat: "Lokal / Restorant / Fshat", name: "Lagjja Goricë", visited: false, fav: false },
+          { city: "6. Berat", cat: "Kala / Monument / Histori", name: "Ura e Goricës", visited: false, fav: false },
+          { city: "6. Berat", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Onufri", visited: false, fav: false },
+          { city: "6. Berat", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Etnografik", visited: false, fav: false },
+          { city: "6. Berat", cat: "Xhami / Kishë / Manastir", name: "Kisha e Shën Triadhës", visited: false, fav: false },
+          { city: "6. Berat", cat: "Xhami / Kishë / Manastir", name: "Xhamia e Beqarëve", visited: false, fav: false },
+          { city: "6. Berat", cat: "Park / Natyrë", name: "Kanioni i Osumit", visited: false, fav: true },
+          { city: "6. Berat", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Bogovës", visited: false, fav: false },
+          { city: "6. Berat", cat: "Park / Natyrë", name: "Mali i Tomorrit", visited: false, fav: false },
+
+          // 7. VLORË
+          { city: "7. Vlorë", cat: "Kala / Monument / Histori", name: "Sheshi i Flamurit", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu i Pavarësisë", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Xhami / Kishë / Manastir", name: "Kuzum Baba", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Lokal / Restorant / Fshat", name: "Lungomare", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Plazh / Gjiri / Ishull", name: "Ishulli i Sazanit", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Plazh / Gjiri / Ishull", name: "Gadishulli i Karaburunit", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Park / Natyrë", name: "Shpella e Haxhi Aliut", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Plazh / Gjiri / Ishull", name: "Gjiri i Gramës", visited: false, fav: true },
+          { city: "7. Vlorë", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Radhimës", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Plazh / Gjiri / Ishull", name: "Orikumi", visited: false, fav: false },
+          { city: "7. Vlorë", cat: "Kala / Monument / Histori", name: "Parku Arkeologjik i Orikumit", visited: false, fav: false },
+
+          // 8. RIVIERA SHQIPTARE
+          { city: "8. Riviera Shqiptare", cat: "Park / Natyrë", name: "Parku Kombëtar i Llogarasë", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Park / Natyrë", name: "Qafa e Llogarasë", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Plazh / Gjiri / Ishull", name: "Dhërmiu", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Drymades", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Plazh / Gjiri / Ishull", name: "Gjiri i Gjipesë", visited: false, fav: true },
+          { city: "8. Riviera Shqiptare", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Jalës", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Plazh / Gjiri / Ishull", name: "Himara", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Kala / Monument / Histori", name: "Kalaja e Himarës", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Plazh / Gjiri / Ishull", name: "Porto Palermo", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Kala / Monument / Histori", name: "Kalaja e Ali Pashës", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Lokal / Restorant / Fshat", name: "Qeparo", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Plazh / Gjiri / Ishull", name: "Borshi", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Plazh / Gjiri / Ishull", name: "Lukova", visited: false, fav: false },
+          { city: "8. Riviera Shqiptare", cat: "Lokal / Restorant / Fshat", name: "Piqerasi", visited: false, fav: false },
+
+          // 9. SARANDË DHE KSAMIL
+          { city: "9. Sarandë dhe Ksamil", cat: "Lokal / Restorant / Fshat", name: "Shëtitorja e Sarandës", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Kala / Monument / Histori", name: "Kalaja e Lëkurësit", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Xhami / Kishë / Manastir", name: "Manastiri i 40 Shenjtorëve", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Plazh / Gjiri / Ishull", name: "Plazhet e Ksamilit", visited: false, fav: true },
+          { city: "9. Sarandë dhe Ksamil", cat: "Plazh / Gjiri / Ishull", name: "Ishujt e Ksamilit", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Park / Natyrë", name: "Parku Kombëtar i Butrintit", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Kala / Monument / Histori", name: "Qyteti antik i Butrintit", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Lumë / Ujëvarë / Liqen", name: "Syri i Kaltër", visited: false, fav: true },
+          { city: "9. Sarandë dhe Ksamil", cat: "Kala / Monument / Histori", name: "Finiqi", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Mesopotamit", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Pasqyrave", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Plazh / Gjiri / Ishull", name: "Gjiri i Manastirit", visited: false, fav: false },
+          { city: "9. Sarandë dhe Ksamil", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Pulëbardhës", visited: false, fav: false },
+
+          // 10. GJIROKASTËR
+          { city: "10. Gjirokastër", cat: "Kala / Monument / Histori", name: "Kalaja e Gjirokastrës", visited: false, fav: true },
+          { city: "10. Gjirokastër", cat: "Lokal / Restorant / Fshat", name: "Pazari i Vjetër", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Kala / Monument / Histori", name: "Shtëpia e Zekatëve", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Kala / Monument / Histori", name: "Shtëpia Skënduli", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Etnografik", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Muzeu / Bibliotekë / Kulturë", name: "Tuneli i Luftës së Ftohtë", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Kala / Monument / Histori", name: "Obelisku i Arsimit", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Kala / Monument / Histori", name: "Qyteti antik i Antigonesë", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Kala / Monument / Histori", name: "Ura e Kordhocës", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Lokal / Restorant / Fshat", name: "Labova e Kryqit", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Xhami / Kishë / Manastir", name: "Kisha e Shën Mërisë", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvarat e Sotirës", visited: false, fav: false },
+          { city: "10. Gjirokastër", cat: "Kala / Monument / Histori", name: "Ura e Ali Pashës", visited: false, fav: false },
+
+          // 11. PËRMET
+          { city: "11. Përmet", cat: "Lumë / Ujëvarë / Liqen", name: "Banjat termale të Bënjës", visited: false, fav: true },
+          { city: "11. Përmet", cat: "Kala / Monument / Histori", name: "Ura e Kadiut", visited: false, fav: false },
+          { city: "11. Përmet", cat: "Park / Natyrë", name: "Kanioni i Lengaricës", visited: false, fav: false },
+          { city: "11. Përmet", cat: "Lumë / Ujëvarë / Liqen", name: "Lumi Vjosa", visited: false, fav: false },
+          { city: "11. Përmet", cat: "Park / Natyrë", name: "Parku Kombëtar i Vjosës", visited: false, fav: false },
+          { city: "11. Përmet", cat: "Kala / Monument / Histori", name: "Guri i Qytetit", visited: false, fav: false },
+          { city: "11. Përmet", cat: "Xhami / Kishë / Manastir", name: "Kisha e Leusës", visited: false, fav: false },
+          { city: "11. Përmet", cat: "Lokal / Restorant / Fshat", name: "Fshati Frashër", visited: false, fav: false },
+          { city: "11. Përmet", cat: "Muzeu / Bibliotekë / Kulturë", name: "Shtëpia Muze e Vëllezërve Frashëri", visited: false, fav: false },
+          { city: "11. Përmet", cat: "Park / Natyrë", name: "Gryka e Këlcyrës", visited: false, fav: false },
+
+          // 12. KORÇË
+          { city: "12. Korçë", cat: "Lokal / Restorant / Fshat", name: "Pazari i Vjetër", visited: false, fav: true },
+          { city: "12. Korçë", cat: "Xhami / Kishë / Manastir", name: "Katedralja Ngjallja e Krishtit", visited: false, fav: false },
+          { city: "12. Korçë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Kombëtar i Artit Mesjetar", visited: false, fav: false },
+          { city: "12. Korçë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu i Arsimit", visited: false, fav: false },
+          { city: "12. Korçë", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Gjon Mili", visited: false, fav: false },
+          { city: "12. Korçë", cat: "Lokal / Restorant / Fshat", name: "Bulevardi Republika", visited: false, fav: false },
+          { city: "12. Korçë", cat: "Park / Natyrë", name: "Parku Rinia", visited: false, fav: false },
+
+          // 13. VOSKOPOJË DHE DARDHË
+          { city: "13. Voskopojë dhe Dardhë", cat: "Lokal / Restorant / Fshat", name: "Fshati Voskopojë", visited: false, fav: false },
+          { city: "13. Voskopojë dhe Dardhë", cat: "Xhami / Kishë / Manastir", name: "Kishat e vjetra të Voskopojës", visited: false, fav: false },
+          { city: "13. Voskopojë dhe Dardhë", cat: "Lokal / Restorant / Fshat", name: "Fshati Dardhë", visited: false, fav: false },
+          { city: "13. Voskopojë dhe Dardhë", cat: "Lokal / Restorant / Fshat", name: "Boboshticë", visited: false, fav: false },
+          { city: "13. Voskopojë dhe Dardhë", cat: "Lokal / Restorant / Fshat", name: "Vithkuq", visited: false, fav: false },
+          { city: "13. Voskopojë dhe Dardhë", cat: "Park / Natyrë", name: "Shtigjet malore", visited: false, fav: false },
+
+          // 14. POGRADEC DHE PRESPË
+          { city: "14. Pogradec dhe Prespë", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Ohrit", visited: false, fav: false },
+          { city: "14. Pogradec dhe Prespë", cat: "Lokal / Restorant / Fshat", name: "Pogradeci", visited: false, fav: false },
+          { city: "14. Pogradec dhe Prespë", cat: "Lokal / Restorant / Fshat", name: "Tushemishti", visited: false, fav: false },
+          { city: "14. Pogradec dhe Prespë", cat: "Park / Natyrë", name: "Parku i Drilonit", visited: false, fav: true },
+          { city: "14. Pogradec dhe Prespë", cat: "Lokal / Restorant / Fshat", name: "Fshati Lin", visited: false, fav: false },
+          { city: "14. Pogradec dhe Prespë", cat: "Kala / Monument / Histori", name: "Mozaiku i Linit", visited: false, fav: false },
+          { city: "14. Pogradec dhe Prespë", cat: "Park / Natyrë", name: "Parku Kombëtar i Prespës", visited: false, fav: false },
+          { city: "14. Pogradec dhe Prespë", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Prespës", visited: false, fav: false },
+          { city: "14. Pogradec dhe Prespë", cat: "Plazh / Gjiri / Ishull", name: "Ishulli i Maligradit", visited: false, fav: false },
+
+          // 15. FIER DHE APOLONI
+          { city: "15. Fier dhe Apoloni", cat: "Kala / Monument / Histori", name: "Parku Arkeologjik i Apolonisë", visited: false, fav: false },
+          { city: "15. Fier dhe Apoloni", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Ardenicës", visited: false, fav: false },
+          { city: "15. Fier dhe Apoloni", cat: "Lumë / Ujëvarë / Liqen", name: "Laguna e Nartës", visited: false, fav: false },
+          { city: "15. Fier dhe Apoloni", cat: "Plazh / Gjiri / Ishull", name: "Ishulli i Zvërnecit", visited: false, fav: false },
+          { city: "15. Fier dhe Apoloni", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Zvërnecit", visited: false, fav: false },
+          { city: "15. Fier dhe Apoloni", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Semanit", visited: false, fav: false },
+          { city: "15. Fier dhe Apoloni", cat: "Kala / Monument / Histori", name: "Parku Arkeologjik i Bylisit", visited: false, fav: false },
+          { city: "15. Fier dhe Apoloni", cat: "Kala / Monument / Histori", name: "Parku Arkeologjik i Amantias", visited: false, fav: false },
+
+          // 16. DIVJAKË DHE KARAVASTA
+          { city: "16. Divjakë dhe Karavasta", cat: "Park / Natyrë", name: "Parku Kombëtar Divjakë-Karavasta", visited: false, fav: false },
+          { city: "16. Divjakë dhe Karavasta", cat: "Lumë / Ujëvarë / Liqen", name: "Laguna e Karavastasë", visited: false, fav: false },
+          { city: "16. Divjakë dhe Karavasta", cat: "Park / Natyrë", name: "Pylli i Divjakës", visited: false, fav: false },
+          { city: "16. Divjakë dhe Karavasta", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Divjakës", visited: false, fav: false },
+          { city: "16. Divjakë dhe Karavasta", cat: "Safari / Botë e Egër / Zoo", name: "Kulla e vrojtimit të shpendëve", visited: false, fav: false },
+
+          // 17. LURË DHE DIBËR
+          { city: "17. Lurë dhe Dibër", cat: "Park / Natyrë", name: "Parku Kombëtar i Lurës", visited: false, fav: false },
+          { city: "17. Lurë dhe Dibër", cat: "Lumë / Ujëvarë / Liqen", name: "Liqenet e Lurës", visited: false, fav: false },
+          { city: "17. Lurë dhe Dibër", cat: "Lokal / Restorant / Fshat", name: "Peshkopia", visited: false, fav: false },
+          { city: "17. Lurë dhe Dibër", cat: "Lumë / Ujëvarë / Liqen", name: "Banjat termale të Peshkopisë", visited: false, fav: false },
+          { city: "17. Lurë dhe Dibër", cat: "Park / Natyrë", name: "Mali i Korabit", visited: false, fav: false },
+          { city: "17. Lurë dhe Dibër", cat: "Lokal / Restorant / Fshat", name: "Fshatrat malore të Dibrës", visited: false, fav: false },
+
+          // 18. DESTINACIONE TË TJERA NATYRORE
+          { city: "18. Destinacione të tjera natyrore", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Ulzës", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Shkopetit", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Park / Natyrë", name: "Parku Kombëtar i Shebenik-Jabllanicës", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Park / Natyrë", name: "Pylli i Rrajcës", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Park / Natyrë", name: "Mali i Munellës", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Lokal / Restorant / Fshat", name: "Fshati Razëm", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Lokal / Restorant / Fshat", name: "Fshati Boga", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Park / Natyrë", name: "Qafa e Thorës", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Lokal / Restorant / Fshat", name: "Fshati Lepushë", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Lokal / Restorant / Fshat", name: "Fshati Reç", visited: false, fav: false },
+          { city: "18. Destinacione të tjera natyrore", cat: "Park / Natyrë", name: "Kanioni i Holtës", visited: false, fav: false },
+
+          // 19. TEPELENË DHE KËLCYRË
+          { city: "19. Tepelenë dhe Këlcyrë", cat: "Kala / Monument / Histori", name: "Kalaja e Tepelenës", visited: false, fav: false },
+          { city: "19. Tepelenë dhe Këlcyrë", cat: "Kala / Monument / Histori", name: "Ura e Ali Pashës", visited: false, fav: false },
+          { city: "19. Tepelenë dhe Këlcyrë", cat: "Park / Natyrë", name: "Gryka e Këlcyrës", visited: false, fav: false },
+          { city: "19. Tepelenë dhe Këlcyrë", cat: "Lumë / Ujëvarë / Liqen", name: "Lumi Vjosa", visited: false, fav: false },
+          { city: "19. Tepelenë dhe Këlcyrë", cat: "Park / Natyrë", name: "Kanioni i Nivicës", visited: false, fav: false },
+          { city: "19. Tepelenë dhe Këlcyrë", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Peshturës", visited: false, fav: false },
+
+          // 20. KAVAJË DHE RROGOZHINË
+          { city: "20. Kavajë dhe Rrogozhinë", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Spillesë", visited: false, fav: false },
+          { city: "20. Kavajë dhe Rrogozhinë", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Gjeneralit", visited: false, fav: false },
+          { city: "20. Kavajë dhe Rrogozhinë", cat: "Lumë / Ujëvarë / Liqen", name: "Laguna e Karavastasë", visited: false, fav: false },
+          { city: "20. Kavajë dhe Rrogozhinë", cat: "Kala / Monument / Histori", name: "Kalaja e Bashtovës", visited: false, fav: false },
+          { city: "20. Kavajë dhe Rrogozhinë", cat: "Plazh / Gjiri / Ishull", name: "Plazhet e Golemit", visited: false, fav: false },
+          { city: "20. Kavajë dhe Rrogozhinë", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Qerretit", visited: false, fav: false }
+        ]
+      },
+
+      "Mali i Zi": {
+        kosovoNote: "Qasje me veturë ose autobus përmes Pejës–Rozhajë, Plavës–Gucisë ose bregdetit (Ulqin / Bar / Budva / Kotor).",
+        places: [
+          // 1. PODGORICA
+          { city: "1. Podgorica", cat: "Kala / Monument / Histori", name: "Ura e Mijëvjeçarit", visited: false, fav: false },
+          { city: "1. Podgorica", cat: "Lokal / Restorant / Fshat", name: "Qyteti i Vjetër (Stara Varoš)", visited: false, fav: false },
+          { city: "1. Podgorica", cat: "Kala / Monument / Histori", name: "Kulla e Sahatit", visited: false, fav: false },
+          { city: "1. Podgorica", cat: "Kala / Monument / Histori", name: "Ura e Vjetër e Ribnicës", visited: false, fav: false },
+          { city: "1. Podgorica", cat: "Xhami / Kishë / Manastir", name: "Katedralja e Ngjalljes së Krishtit", visited: false, fav: false },
+          { city: "1. Podgorica", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Niagarës", visited: false, fav: true },
+          { city: "1. Podgorica", cat: "Park / Natyrë", name: "Kanioni i Cijevnës", visited: false, fav: false },
+
+          // 2. KOTOR
+          { city: "2. Kotor", cat: "Kala / Monument / Histori", name: "Qyteti i Vjetër i Kotorrit (UNESCO)", visited: false, fav: true },
+          { city: "2. Kotor", cat: "Xhami / Kishë / Manastir", name: "Katedralja e Shën Trifonit", visited: false, fav: false },
+          { city: "2. Kotor", cat: "Kala / Monument / Histori", name: "Kalaja e San Giovanni", visited: false, fav: false },
+          { city: "2. Kotor", cat: "Kala / Monument / Histori", name: "Muret mesjetare", visited: false, fav: false },
+          { city: "2. Kotor", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Detar", visited: false, fav: false },
+          { city: "2. Kotor", cat: "Plazh / Gjiri / Ishull", name: "Gjiri i Kotorrit", visited: false, fav: true },
+
+          // 3. BUDVA
+          { city: "3. Budva", cat: "Kala / Monument / Histori", name: "Qyteti i Vjetër", visited: false, fav: false },
+          { city: "3. Budva", cat: "Kala / Monument / Histori", name: "Kalaja e Budvës", visited: false, fav: false },
+          { city: "3. Budva", cat: "Plazh / Gjiri / Ishull", name: "Plazhi Mogren", visited: false, fav: false },
+          { city: "3. Budva", cat: "Plazh / Gjiri / Ishull", name: "Plazhi Jaz", visited: false, fav: false },
+          { city: "3. Budva", cat: "Plazh / Gjiri / Ishull", name: "Ishulli Sveti Nikola", visited: false, fav: false },
+          { city: "3. Budva", cat: "Plazh / Gjiri / Ishull", name: "Sveti Stefan", visited: false, fav: true },
+          { city: "3. Budva", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Praskvicës", visited: false, fav: false },
+          { city: "3. Budva", cat: "Plazh / Gjiri / Ishull", name: "Plazhi Bečići", visited: false, fav: false },
+          { city: "3. Budva", cat: "Plazh / Gjiri / Ishull", name: "Plazhi Kamenovo", visited: false, fav: false },
+
+          // 4. CETINJE
+          { city: "4. Cetinje", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Cetinjës", visited: false, fav: false },
+          { city: "4. Cetinje", cat: "Muzeu / Bibliotekë / Kulturë", name: "Pallati i Mbretit Nikolla", visited: false, fav: false },
+          { city: "4. Cetinje", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu Kombëtar", visited: false, fav: false },
+          { city: "4. Cetinje", cat: "Kala / Monument / Histori", name: "Pallati Blu", visited: false, fav: false },
+          { city: "4. Cetinje", cat: "Muzeu / Bibliotekë / Kulturë", name: "Biljarda – rezidenca e Njegošit", visited: false, fav: false },
+          { city: "4. Cetinje", cat: "Park / Natyrë", name: "Parku Kombëtar Lovćen", visited: false, fav: false },
+          { city: "4. Cetinje", cat: "Kala / Monument / Histori", name: "Mauzoleu i Njegošit", visited: false, fav: false },
+
+          // 5. ŽABLJAK
+          { city: "5. Žabljak", cat: "Park / Natyrë", name: "Parku Kombëtar Durmitor", visited: false, fav: true },
+          { city: "5. Žabljak", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Zi (Crno Jezero)", visited: false, fav: true },
+          { city: "5. Žabljak", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni Zminje", visited: false, fav: false },
+          { city: "5. Žabljak", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni Vražje", visited: false, fav: false },
+          { city: "5. Žabljak", cat: "Park / Natyrë", name: "Mali Bobotov Kuk", visited: false, fav: false },
+          { city: "5. Žabljak", cat: "Park / Natyrë", name: "Shpella e Akullit", visited: false, fav: false },
+          { city: "5. Žabljak", cat: "Park / Natyrë", name: "Pikëpamja Ćurevac", visited: false, fav: false },
+          { city: "5. Žabljak", cat: "Park / Natyrë", name: "Kanioni i Tarës", visited: false, fav: false },
+          { city: "5. Žabljak", cat: "Kala / Monument / Histori", name: "Ura e Đurđevićës mbi Tarë", visited: false, fav: false },
+
+          // 6. HERCEG NOVI
+          { city: "6. Herceg Novi", cat: "Kala / Monument / Histori", name: "Qyteti i Vjetër", visited: false, fav: false },
+          { city: "6. Herceg Novi", cat: "Kala / Monument / Histori", name: "Kalaja Forte Mare", visited: false, fav: false },
+          { city: "6. Herceg Novi", cat: "Kala / Monument / Histori", name: "Kalaja Kanli Kula", visited: false, fav: false },
+          { city: "6. Herceg Novi", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Savinës", visited: false, fav: false },
+          { city: "6. Herceg Novi", cat: "Lokal / Restorant / Fshat", name: "Shëtitorja Pet Danica", visited: false, fav: false },
+          { city: "6. Herceg Novi", cat: "Plazh / Gjiri / Ishull", name: "Plazhi Žanjice", visited: false, fav: false },
+          { city: "6. Herceg Novi", cat: "Park / Natyrë", name: "Shpella Blu", visited: false, fav: false },
+          { city: "6. Herceg Novi", cat: "Plazh / Gjiri / Ishull", name: "Gadishulli Luštica", visited: false, fav: false },
+
+          // 7. TIVAT
+          { city: "7. Tivat", cat: "Lokal / Restorant / Fshat", name: "Porto Montenegro", visited: false, fav: false },
+          { city: "7. Tivat", cat: "Lokal / Restorant / Fshat", name: "Shëtitorja Pine", visited: false, fav: false },
+          { city: "7. Tivat", cat: "Plazh / Gjiri / Ishull", name: "Ishulli i Luleve", visited: false, fav: false },
+          { city: "7. Tivat", cat: "Plazh / Gjiri / Ishull", name: "Plazhi Plavi Horizonti", visited: false, fav: false },
+          { city: "7. Tivat", cat: "Plazh / Gjiri / Ishull", name: "Ishulli i Shën Markut", visited: false, fav: false },
+          { city: "7. Tivat", cat: "Plazh / Gjiri / Ishull", name: "Gjiri i Kotorrit", visited: false, fav: false },
+
+          // 8. ULQIN
+          { city: "8. Ulqin", cat: "Kala / Monument / Histori", name: "Kalaja dhe Qyteti i Vjetër", visited: false, fav: true },
+          { city: "8. Ulqin", cat: "Muzeu / Bibliotekë / Kulturë", name: "Muzeu i Ulqinit", visited: false, fav: false },
+          { city: "8. Ulqin", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Vogël", visited: false, fav: false },
+          { city: "8. Ulqin", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Madh (Velika Plaža)", visited: false, fav: true },
+          { city: "8. Ulqin", cat: "Plazh / Gjiri / Ishull", name: "Ada Bojana", visited: false, fav: false },
+          { city: "8. Ulqin", cat: "Plazh / Gjiri / Ishull", name: "Ishulli i Bunës", visited: false, fav: false },
+          { city: "8. Ulqin", cat: "Park / Natyrë", name: "Valdanos dhe ullishtat e vjetra", visited: false, fav: false },
+          { city: "8. Ulqin", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Shtojit", visited: false, fav: false },
+          { city: "8. Ulqin", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Shasit", visited: false, fav: false },
+          { city: "8. Ulqin", cat: "Kala / Monument / Histori", name: "Kalaja e Shasit (Svač)", visited: false, fav: false },
+
+          // 9. BAR
+          { city: "9. Bar", cat: "Kala / Monument / Histori", name: "Qyteti i Vjetër i Barit (Stari Bar)", visited: false, fav: false },
+          { city: "9. Bar", cat: "Park / Natyrë", name: "Pema e Vjetër e Ullirit në Mirovicë", visited: false, fav: false },
+          { city: "9. Bar", cat: "Kala / Monument / Histori", name: "Kalaja e Haj-Nehajt", visited: false, fav: false },
+          { city: "9. Bar", cat: "Muzeu / Bibliotekë / Kulturë", name: "Pallati i Mbretit Nikolla", visited: false, fav: false },
+          { city: "9. Bar", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Sutomores", visited: false, fav: false },
+          { city: "9. Bar", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Maljevikut", visited: false, fav: false },
+          { city: "9. Bar", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Shkodrës", visited: false, fav: false },
+
+          // 10. KOLAŠIN
+          { city: "10. Kolašin", cat: "Park / Natyrë", name: "Parku Kombëtar Biogradska Gora", visited: false, fav: false },
+          { city: "10. Kolašin", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Biogradit", visited: false, fav: false },
+          { city: "10. Kolašin", cat: "Park / Natyrë", name: "Mali Bjelasica", visited: false, fav: false },
+          { city: "10. Kolašin", cat: "Park / Natyrë", name: "Qendra e skijimit Kolašin 1600", visited: false, fav: false },
+          { city: "10. Kolašin", cat: "Park / Natyrë", name: "Qendra e skijimit Kolašin 1450", visited: false, fav: false },
+          { city: "10. Kolašin", cat: "Park / Natyrë", name: "Kanioni i lumit Mrtvica", visited: false, fav: false },
+          { city: "10. Kolašin", cat: "Park / Natyrë", name: "Mali Sinjajevina", visited: false, fav: false },
+
+          // 11. PLAV DHE GUSINJE
+          { city: "11. Plav dhe Gusinje", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Plavës", visited: false, fav: false },
+          { city: "11. Plav dhe Gusinje", cat: "Park / Natyrë", name: "Parku Kombëtar Prokletije", visited: false, fav: false },
+          { city: "11. Plav dhe Gusinje", cat: "Park / Natyrë", name: "Mali Visitor", visited: false, fav: false },
+          { city: "11. Plav dhe Gusinje", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Hridit", visited: false, fav: false },
+          { city: "11. Plav dhe Gusinje", cat: "Park / Natyrë", name: "Lugina e Grebajës", visited: false, fav: true },
+          { city: "11. Plav dhe Gusinje", cat: "Park / Natyrë", name: "Mali Karanfil", visited: false, fav: false },
+          { city: "11. Plav dhe Gusinje", cat: "Lumë / Ujëvarë / Liqen", name: "Burimet e Ali Pashës", visited: false, fav: false },
+          { city: "11. Plav dhe Gusinje", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Grlës", visited: false, fav: false },
+          { city: "11. Plav dhe Gusinje", cat: "Lumë / Ujëvarë / Liqen", name: "Syri i Skakavacit", visited: false, fav: false },
+          { city: "11. Plav dhe Gusinje", cat: "Lokal / Restorant / Fshat", name: "Fshati Vusanje", visited: false, fav: false },
+
+          // 12. NIKŠIĆ
+          { city: "12. Nikšić", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Ostrogut", visited: false, fav: false },
+          { city: "12. Nikšić", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Krupacit", visited: false, fav: false },
+          { city: "12. Nikšić", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Slanos", visited: false, fav: false },
+          { city: "12. Nikšić", cat: "Kala / Monument / Histori", name: "Kalaja e Bedemit", visited: false, fav: false },
+          { city: "12. Nikšić", cat: "Kala / Monument / Histori", name: "Ura e Perandorit", visited: false, fav: false },
+          { city: "12. Nikšić", cat: "Park / Natyrë", name: "Mali Trebjesa", visited: false, fav: false },
+          { city: "12. Nikšić", cat: "Xhami / Kishë / Manastir", name: "Kisha e Shën Vasilit", visited: false, fav: false },
+
+          // 13. PLUŽINE
+          { city: "13. Plužine", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Pivës", visited: false, fav: false },
+          { city: "13. Plužine", cat: "Park / Natyrë", name: "Kanioni i Pivës", visited: false, fav: false },
+          { city: "13. Plužine", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Pivës", visited: false, fav: false },
+          { city: "13. Plužine", cat: "Park / Natyrë", name: "Parku Natyror Piva", visited: false, fav: false },
+          { city: "13. Plužine", cat: "Park / Natyrë", name: "Peizazhet panoramike të kanionit", visited: false, fav: false },
+
+          // 14. PLJEVLJA
+          { city: "14. Pljevlja", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Trinisë së Shenjtë", visited: false, fav: false },
+          { city: "14. Pljevlja", cat: "Xhami / Kishë / Manastir", name: "Xhamia e Husein Pashës", visited: false, fav: false },
+          { city: "14. Pljevlja", cat: "Kala / Monument / Histori", name: "Ura e Vjetër mbi lumin Ćehotina", visited: false, fav: false },
+          { city: "14. Pljevlja", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Otiloviqit", visited: false, fav: false },
+
+          // 15. BERANE
+          { city: "15. Berane", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Đurđevi Stupovi", visited: false, fav: false },
+          { city: "15. Berane", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Šudikovës", visited: false, fav: false },
+          { city: "15. Berane", cat: "Park / Natyrë", name: "Mali Bjelasica", visited: false, fav: false },
+          { city: "15. Berane", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Pešićit", visited: false, fav: false },
+          { city: "15. Berane", cat: "Lumë / Ujëvarë / Liqen", name: "Lugina e lumit Lim", visited: false, fav: false },
+
+          // 16. ROŽAJE
+          { city: "16. Rožaje", cat: "Park / Natyrë", name: "Mali Hajla", visited: false, fav: false },
+          { city: "16. Rožaje", cat: "Park / Natyrë", name: "Mali Štedim", visited: false, fav: false },
+          { city: "16. Rožaje", cat: "Xhami / Kishë / Manastir", name: "Xhamia e Sulltan Muratit", visited: false, fav: false },
+          { city: "16. Rožaje", cat: "Park / Natyrë", name: "Peizazhet malore dhe shtigjet e Hajlës", visited: false, fav: false },
+
+          // 17. MOJKOVAC
+          { city: "17. Mojkovac", cat: "Park / Natyrë", name: "Parku Kombëtar Biogradska Gora", visited: false, fav: false },
+          { city: "17. Mojkovac", cat: "Park / Natyrë", name: "Kanioni i lumit Tara", visited: false, fav: false },
+          { city: "17. Mojkovac", cat: "Park / Natyrë", name: "Mali Sinjajevina", visited: false, fav: false },
+          { city: "17. Mojkovac", cat: "Lumë / Ujëvarë / Liqen", name: "Lugina e lumit Tara", visited: false, fav: false },
+          { city: "17. Mojkovac", cat: "Kala / Monument / Histori", name: "Monumentet e Betejës së Mojkovacit", visited: false, fav: false },
+
+          // 18. ŠAVNIK
+          { city: "18. Šavnik", cat: "Park / Natyrë", name: "Kanioni i Nevidios", visited: false, fav: false },
+          { city: "18. Šavnik", cat: "Lumë / Ujëvarë / Liqen", name: "Lumi Komarnica", visited: false, fav: false },
+          { city: "18. Šavnik", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni i Zminicës", visited: false, fav: false },
+          { city: "18. Šavnik", cat: "Park / Natyrë", name: "Mali Durmitor", visited: false, fav: false },
+          { city: "18. Šavnik", cat: "Park / Natyrë", name: "Peizazhet e Sinjajevinës", visited: false, fav: false },
+
+          // 19. PETROVAC NA MORU
+          { city: "19. Petrovac na Moru", cat: "Plazh / Gjiri / Ishull", name: "Plazhi i Petrovacit", visited: false, fav: false },
+          { city: "19. Petrovac na Moru", cat: "Kala / Monument / Histori", name: "Kalaja e Kastios", visited: false, fav: false },
+          { city: "19. Petrovac na Moru", cat: "Plazh / Gjiri / Ishull", name: "Ishulli Katič", visited: false, fav: false },
+          { city: "19. Petrovac na Moru", cat: "Plazh / Gjiri / Ishull", name: "Ishulli Sveta Nedjelja", visited: false, fav: false },
+          { city: "19. Petrovac na Moru", cat: "Plazh / Gjiri / Ishull", name: "Plazhi Lučice", visited: false, fav: false },
+          { city: "19. Petrovac na Moru", cat: "Xhami / Kishë / Manastir", name: "Manastiri i Reževiqit", visited: false, fav: false },
+          { city: "19. Petrovac na Moru", cat: "Plazh / Gjiri / Ishull", name: "Plazhi Perazića Do", visited: false, fav: false },
+
+          // Vende të tjera & Parqe natyrore
+          { city: "Vende të tjera & Parqe", cat: "Kala / Monument / Histori", name: "Perast – qyteti historik, ishulli Our Lady of the Rocks dhe Kisha e Shën Nikollës", visited: false, fav: true },
+          { city: "Vende të tjera & Parqe", cat: "Kala / Monument / Histori", name: "Risan – mozaikët romakë dhe gjurmët e qytetërimit të lashtë", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Lumë / Ujëvarë / Liqen", name: "Virpazar – Liqeni i Shkodrës, Kalaja e Besacit dhe udhëtimet me varkë", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Lumë / Ujëvarë / Liqen", name: "Rijeka Crnojevića – ura e vjetër, lumi dhe pamja panoramike Pavlova Strana", visited: false, fav: true },
+          { city: "Vende të tjera & Parqe", cat: "Lokal / Restorant / Fshat", name: "Njeguši – fshati tradicional malor dhe shtëpia muze e Njegošit", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Lokal / Restorant / Fshat", name: "Virpazar dhe Liqeni i Shkodrës – fshatrat Godinje, Karuč, Murići dhe ishulli Grmožur", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Lokal / Restorant / Fshat", name: "Rose – fshati bregdetar dhe gadishulli Luštica", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Lokal / Restorant / Fshat", name: "Dobrota – pallatet historike dhe shëtitorja buzë Gjirit të Kotorrit", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Xhami / Kishë / Manastir", name: "Prčanj – Kisha e Lindjes së Zojës dhe pallatet historike", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Lokal / Restorant / Fshat", name: "Gornja Lastva – fshati tradicional prej guri dhe pamjet panoramike të Tivatit", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Plazh / Gjiri / Ishull", name: "Sutomore – plazhet dhe kalaja Haj-Nehaj", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Plazh / Gjiri / Ishull", name: "Murići – plazhi dhe pamjet e Liqenit të Shkodrës", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Lokal / Restorant / Fshat", name: "Godinje – fshati historik me shtëpi tradicionale prej guri", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Park / Natyrë", name: "Parku Kombëtar Liqeni i Shkodrës", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Park / Natyrë", name: "Kanioni i Mrtvicës", visited: false, fav: false },
+          { city: "Vende të tjera & Parqe", cat: "Park / Natyrë", name: "Mali Komovi", visited: false, fav: false }
+        ]
+      },
+
+      "Turqia": {
+        kosovoNote: "Fluturime direkte nga Prishtina (PRN) drejt Stambollit (IST / SAW) dhe Antalias (AYT), ose udhëtim me autobus ndërkombëtar.",
+        places: [
+          { city: "Stamboll", cat: "Xhami / Kishë / Manastir", name: "Xhamia Blu (Sultanahmet Camii) & Hagia Sophia", visited: false, fav: true },
+          { city: "Stamboll", cat: "Xhami / Kishë / Manastir", name: "Xhamia e Sulejmanijes (Süleymaniye Camii) & Xhamia Ortaköy", visited: false, fav: false },
+          { city: "Stamboll", cat: "Lumë / Ujëvarë / Liqen", name: "Ngushtica e Bosforit (Lundrim & shëtitore buzë ujit)", visited: false, fav: true },
+          { city: "Stamboll", cat: "Park / Natyrë", name: "Parku Emirgan & Parku Gülhane", visited: false, fav: false },
+          { city: "Stamboll", cat: "Muzeu / Bibliotekë / Kulturë", name: "Biblioteka Rami (Rami Kütüphanesi) & Biblioteka e Stambollit", visited: false, fav: false },
+          { city: "Stamboll", cat: "Safari / Botë e Egër / Zoo", name: "Kopshti Zoologjik Faruk Yalçın Zoo & Akvariumi i Stambollit", visited: false, fav: false },
+          { city: "Stamboll", cat: "Lokal / Restorant / Fshat", name: "Restorantet me pamje në Galata / Karaköy & Çarshia e Erëzave", visited: false, fav: true },
+          { city: "Antalia", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara e Poshtme dhe e Sipërme Düden", visited: false, fav: true },
+          { city: "Antalia", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvara Kurşunlu & Lumi Manavgat", visited: false, fav: false },
+          { city: "Antalia", cat: "Lokal / Restorant / Fshat", name: "Restorantet panoramike në Kaleiçi (Qyteti i Vjetër)", visited: false, fav: false },
+          { city: "Kapadokia (Nevşehir)", cat: "Park / Natyrë", name: "Lugina e Göreme, Lugina e Trëndafilave & Balonat në agim", visited: false, fav: true },
+          { city: "Bursa", cat: "Park / Natyrë", name: "Mali Uludağ & Ulu Cami", visited: false, fav: false },
+          { city: "Trabzon & Uzungöl", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni Uzungöl & restorantet buzë liqenit", visited: false, fav: true },
+          { city: "Pamukkale (Denizli)", cat: "Lumë / Ujëvarë / Liqen", name: "Tarracat termale të bardha të Pamukkale & Hierapolis", visited: false, fav: true },
+          { city: "Izmir", cat: "Safari / Botë e Egër / Zoo", name: "Parku i Jetës së Egër në Izmir & shëtitorja Kordon", visited: false, fav: false },
+          { city: "Ankara", cat: "Muzeu / Bibliotekë / Kulturë", name: "Biblioteka Kombëtare Presidenciale (Millet Kütüphanesi) & Xhamia Kocatepe", visited: false, fav: false }
+        ]
+      },
+
+      "Finlanda": {
+        kosovoNote: "Fluturime me një ndalesë (Vjenë / Frankfurt / Stamboll) drejt Helsinkit dhe Rovaniemit (Lapland).",
+        places: [
+          { city: "Rovaniemi (Lapland)", cat: "Park / Natyrë", name: "Dritat Veriore (Aurora Borealis) & Iglutë e qelqta në Rrethin Arktik", visited: false, fav: true },
+          { city: "Rovaniemi (Lapland)", cat: "Safari / Botë e Egër / Zoo", name: "Fshati i Babadimrit (Santa Claus Village) & xhiro me slita me drerë (Reindeer)", visited: false, fav: true },
+          { city: "Rovaniemi (Lapland)", cat: "Safari / Botë e Egër / Zoo", name: "Safari me qen Husky nëpër pyjet me borë", visited: false, fav: true },
+          { city: "Rovaniemi (Lapland)", cat: "Safari / Botë e Egër / Zoo", name: "Ranua Wildlife Park (Arinj polarë, drerë, dhelpra arktike)", visited: false, fav: false },
+          { city: "Helsinki", cat: "Muzeu / Bibliotekë / Kulturë", name: "Biblioteka Qendrore Oodi & Tregu i Vjetër buzë detit", visited: false, fav: false }
+        ]
+      },
+
+      "Kenia": {
+        kosovoNote: "Fluturime me një ndalesë (Stamboll / Doha) nga Prishtina drejt Nairobit.",
+        places: [
+          { city: "Maasai Mara", cat: "Safari / Botë e Egër / Zoo", name: "Rezervati Kombëtar Maasai Mara (Luanë, elefantë, gjirafa, leoparda)", visited: false, fav: true },
+          { city: "Nairobi", cat: "Safari / Botë e Egër / Zoo", name: "Parku Kombëtar i Nairobit, Giraffe Centre & Jetimorja e Elefantëve", visited: false, fav: true },
+          { city: "Amboseli & Nakuru", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni Nakuru (Flamingo rozë) & Parku Amboseli (pamje nga Kilimanxharo)", visited: false, fav: false }
+        ]
+      },
+
+      "Tanzania": {
+        kosovoNote: "Fluturime me një ndalesë drejt Kilimanxharos dhe Zanzibarit.",
+        places: [
+          { city: "Serengeti & Ngorongoro", cat: "Safari / Botë e Egër / Zoo", name: "Parku Kombëtar Serengeti & Krateri Ngorongoro (Safari 'Big Five')", visited: false, fav: true },
+          { city: "Zanzibar", cat: "Plazh / Gjiri / Ishull", name: "Stone Town, plazhet e Nungwi & restoranti mbi shkëmb 'The Rock'", visited: false, fav: true }
+        ]
+      },
+
+      "Afrika e Jugut": {
+        kosovoNote: "Fluturime ndërkombëtare me një ndalesë drejt Johannesburgut dhe Cape Town.",
+        places: [
+          { city: "Kruger", cat: "Safari / Botë e Egër / Zoo", name: "Parku Kombëtar Kruger (Bota e egër & safari)", visited: false, fav: true },
+          { city: "Cape Town", cat: "Park / Natyrë", name: "Mali Table (Table Mountain), Kepi i Shpresës së Mirë & Pinguinët në Boulders Beach", visited: false, fav: true }
+        ]
+      },
+
+      "SHBA": {
+        kosovoNote: "Fluturime ndërkontinentale nga Prishtina me një ndalesë në Evropë.",
+        places: [
+          { city: "New York", cat: "Park / Natyrë", name: "Central Park, Ura e Brooklyn-it & New York Public Library", visited: false, fav: true },
+          { city: "Buffalo (NY)", cat: "Lumë / Ujëvarë / Liqen", name: "Ujëvarat e Niagarës (Niagara Falls)", visited: false, fav: true },
+          { city: "Arizona & Utah", cat: "Park / Natyrë", name: "Grand Canyon, Antelope Canyon & Lumi Kolorado", visited: false, fav: true },
+          { city: "Wyoming", cat: "Safari / Botë e Egër / Zoo", name: "Parku Kombëtar Yellowstone (Gejzerët, bizonët & arinjtë)", visited: false, fav: false },
+          { city: "San Diego", cat: "Safari / Botë e Egër / Zoo", name: "San Diego Zoo", visited: false, fav: false }
+        ]
+      },
+
+      "Japonia": {
+        kosovoNote: "Fluturime ndërkombëtare nga Prishtina me një ndalesë drejt Tokios.",
+        places: [
+          { city: "Tokio", cat: "Park / Natyrë", name: "Parku Ueno, Shinjuku Gyoen & Kopshti Zoologjik Ueno", visited: false, fav: false },
+          { city: "Kioto & Nara", cat: "Safari / Botë e Egër / Zoo", name: "Pylli i Bambusë Arashiyama & Parku i Narës (drerët e lirë)", visited: false, fav: true },
+          { city: "Fuji", cat: "Lumë / Ujëvarë / Liqen", name: "Liqeni Kawaguchiko & Ujëvarat Shiraito", visited: false, fav: true }
+        ]
+      }
+    };
+
+    function buildAllCountries() {
+      var arr = [];
+      for (var i = 0; i < all195List.length; i++) {
+        var row = all195List[i];
+        var name = row[0];
+        var det = detailedCountries[name];
+        var places = det ? JSON.parse(JSON.stringify(det.places)) : [
+          { city: row[2], cat: "Kala / Monument / Histori", name: "Qendra Historike & Monumentet Kryesore (" + row[2] + ")", visited: false, fav: false },
+          { city: row[2], cat: "Park / Natyrë", name: "Parqet Kombëtare & Peizazhet Natyrore të " + name, visited: false, fav: false },
+          { city: row[2], cat: "Lokal / Restorant / Fshat", name: "Gastronomia Lokale & Restorantet Tradicionale", visited: false, fav: false }
+        ];
+        arr.push({
+          name: name,
+          continent: row[1],
+          capital: row[2],
+          currency: row[3],
+          dailyAvg: row[4],
+          kosovoNote: det && det.kosovoNote
+            ? det.kosovoNote
+            : "Udhëtim ndërkombëtar nga Prishtina (PRN) ose aeroportet e rajonit (Tiranë / Shkup) me lidhje ajrore drejt " + row[2] + ".",
+          places: places
+        });
+      }
+      return arr;
+    }
+
+    var state = {
+      continent: "Të gjitha",
+      tab: "eksploro",
+      selectedCountry: "Kosova",
+      countries: buildAllCountries()
+    };
+
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.countries) && parsed.countries.length === all195List.length) {
+          state = parsed;
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function setTravelTab(tab) {
+      state.tab = tab;
+      var tabs = ["eksploro", "kosova", "vizitat", "preferuar", "buxheti"];
+      for (var i = 0; i < tabs.length; i++) {
+        document.getElementById("utab-" + tabs[i]).classList.toggle("active", tabs[i] === tab);
+      }
+      var isBudget = tab === "buxheti";
+      document.getElementById("u-main-explorer").style.display = isBudget ? "none" : "block";
+      document.getElementById("u-budget-view").style.display = isBudget ? "block" : "none";
+      saveState();
+      if (isBudget) {
+        populateBudgetCountries();
+        calculateTripBudget();
+      } else {
+        renderTravel();
+      }
+    }
+
+    function setContinent(cont) {
+      state.continent = cont;
+      document.getElementById("u-city-filter").value = "ALL";
+      saveState();
+      renderTravel();
+    }
+
+    function onCountryChange() {
+      state.selectedCountry = document.getElementById("u-country").value;
+      document.getElementById("u-city-filter").value = "ALL";
+      saveState();
+      renderTravel();
+    }
+
+    function getSelectedCountryObj() {
+      for (var i = 0; i < state.countries.length; i++) {
+        if (state.countries[i].name === state.selectedCountry) {
+          return state.countries[i];
+        }
+      }
+      return state.countries[0];
+    }
+
+    function togglePlaceProp(placeIdx, prop) {
+      var c = getSelectedCountryObj();
+      if (!c || !c.places[placeIdx]) return;
+      c.places[placeIdx][prop] = !c.places[placeIdx][prop];
+      saveState();
+      renderTravel();
+    }
+
+    function addPlace() {
+      var name = document.getElementById("u-new-place").value.trim();
+      var city = document.getElementById("u-new-city").value.trim() || "Qyteti kryesor";
+      var cat = document.getElementById("u-new-cat").value;
+      if (!name) return;
+      var c = getSelectedCountryObj();
+      if (!c) return;
+      c.places.push({ city: city, cat: cat, name: name, visited: false, fav: false });
+      document.getElementById("u-new-place").value = "";
+      document.getElementById("u-new-city").value = "";
+      saveState();
+      renderTravel();
+    }
+
+    function copySummary() {
+      var c = getSelectedCountryObj();
+      var txt = c ? (c.name + " (" + c.capital + ") - " + c.places.length + " vende") : "Atlasi Global";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function () {});
+      }
+    }
+
+    function populateBudgetCountries() {
+      var fromSel = document.getElementById("calc-from");
+      var toSel = document.getElementById("calc-to");
+      var prevFrom = fromSel.value || "Kosova";
+      var prevTo = toSel.value || state.selectedCountry || "Turqia";
+      fromSel.innerHTML = "";
+      toSel.innerHTML = "";
+      for (var i = 0; i < state.countries.length; i++) {
+        var name = state.countries[i].name;
+        fromSel.innerHTML += "<option value=\"" + name + "\"" + (name === prevFrom ? " selected" : "") + ">" + name + "</option>";
+        toSel.innerHTML += "<option value=\"" + name + "\"" + (name === prevTo ? " selected" : "") + ">" + name + "</option>";
+      }
+    }
+
+    function calculateTripBudget() {
+      var fromName = document.getElementById("calc-from").value;
+      var toName = document.getElementById("calc-to").value;
+      var days = Math.max(1, parseInt(document.getElementById("calc-days").value, 10) || 1);
+      var myBudget = parseFloat(document.getElementById("calc-amount").value);
+      var flight = parseFloat(document.getElementById("calc-flight").value) || 0;
+      var hotel = parseFloat(document.getElementById("calc-hotel").value) || 0;
+
+      var destObj = null;
+      for (var i = 0; i < state.countries.length; i++) {
+        if (state.countries[i].name === toName) destObj = state.countries[i];
+      }
+      var dailyRef = destObj ? (destObj.dailyAvg || 70) : 70;
+      var curr = destObj ? destObj.currency : "EUR (€)";
+      var estLiving = days * dailyRef;
+      var totalEst = flight + hotel + estLiving;
+
+      var resEl = document.getElementById("calc-result");
+      if (isNaN(myBudget)) {
+        resEl.innerHTML =
+          "<strong>Itinerari:</strong> " + fromName + " → " + toName + " (" + days + " ditë)<br>" +
+          "<span style='color:#94a3b8;font-size:13px;'>Valuta vendase: " + curr + " • Shpenzim mesatar ditor: ~" + dailyRef + " € / ditë</span><br><br>" +
+          "Shkruaj shumën tënde në kutinë <strong>SHUMA JOTE E CAKTUAR (€)</strong> më sipër për të parë kalkulimin.";
+        return;
+      }
+
+      var fixedCosts = flight + hotel;
+      var remainingForDaily = myBudget - fixedCosts;
+      var perDayAvailable = remainingForDaily / days;
+      var diff = myBudget - totalEst;
+
+      resEl.innerHTML =
+        "<div style='font-size:15px;font-weight:800;color:#38bdf8;margin-bottom:6px;'>" + fromName + " → " + toName + " (" + days + " ditë)</div>" +
+        "<div>• Shuma jote e caktuar: <strong>" + myBudget.toFixed(2) + " €</strong></div>" +
+        "<div>• Transport + Hotel të vendosura: <strong>" + fixedCosts.toFixed(2) + " €</strong></div>" +
+        "<div>• Të mbeten për shpenzime ditore: <strong>" + remainingForDaily.toFixed(2) + " €</strong> (" + perDayAvailable.toFixed(2) + " € / ditë)</div>" +
+        "<div style='margin-top:8px;padding-top:8px;border-top:1px solid #334155;'>" +
+          (diff >= 0
+            ? "<span style='color:#34d399;font-weight:700;'>✓ Buxheti yt mjafton! Ke rreth +" + diff.toFixed(2) + " € rezervë mbi mesataren (" + totalEst.toFixed(2) + " €).</span>"
+            : "<span style='color:#fb7185;font-weight:700;'>! Për mesataren (" + totalEst.toFixed(2) + " €), duhen edhe " + Math.abs(diff).toFixed(2) + " € më shumë.</span>") +
+        "</div>";
+    }
+
+    function renderTravel() {
+      var continents = ["Të gjitha", "Evropë", "Azi", "Amerikë", "Afrikë", "Oqeani"];
+      var chipEl = document.getElementById("u-continents");
+      chipEl.innerHTML = "";
+      for (var i = 0; i < continents.length; i++) {
+        var ct = continents[i];
+        chipEl.innerHTML += "<button class='chip " + (state.continent === ct ? "active" : "") + "' onclick='setContinent(\"" + ct + "\")'>" + ct + "</button>";
+      }
+
+      var countryQ = (document.getElementById("u-country-search").value || "").toLowerCase().trim();
+      var sel = document.getElementById("u-country");
+      sel.innerHTML = "";
+      var filteredCountries = [];
+      for (var j = 0; j < state.countries.length; j++) {
+        var co = state.countries[j];
+        var matchCont = state.continent === "Të gjitha" || co.continent === state.continent;
+        var matchName = !countryQ || co.name.toLowerCase().indexOf(countryQ) !== -1 || co.capital.toLowerCase().indexOf(countryQ) !== -1;
+        if (matchCont && matchName) {
+          filteredCountries.push(co);
+          sel.innerHTML += "<option value=\"" + co.name + "\"" + (co.name === state.selectedCountry ? " selected" : "") + ">" + co.name + " (" + co.continent + ")</option>";
+        }
+      }
+      if (filteredCountries.length) {
+        var matchCur = false;
+        for (var m = 0; m < filteredCountries.length; m++) {
+          if (filteredCountries[m].name === state.selectedCountry) matchCur = true;
+        }
+        if (!matchCur) {
+          state.selectedCountry = filteredCountries[0].name;
+          sel.value = filteredCountries[0].name;
+        }
+      }
+
+      var c = getSelectedCountryObj();
+
+      var citySel = document.getElementById("u-city-filter");
+      var curCity = citySel.value || "ALL";
+      var citiesMap = {};
+      for (var ctIdx = 0; ctIdx < c.places.length; ctIdx++) {
+        var cName = c.places[ctIdx].city || "Qyteti kryesor";
+        citiesMap[cName] = true;
+      }
+      citySel.innerHTML = "<option value='ALL'>Të gjitha qytetet / zonat (" + Object.keys(citiesMap).length + ")</option>";
+      for (var cityKey in citiesMap) {
+        citySel.innerHTML += "<option value=\"" + cityKey + "\"" + (curCity === cityKey ? " selected" : "") + ">" + cityKey + "</option>";
+      }
+      if (curCity !== "ALL" && !citiesMap[curCity]) {
+        citySel.value = "ALL";
+        curCity = "ALL";
+      }
+
+      var visitedTotal = 0, countriesVisited = 0, favTotal = 0;
+      for (var x = 0; x < state.countries.length; x++) {
+        var hasVis = false;
+        for (var y = 0; y < state.countries[x].places.length; y++) {
+          var plAll = state.countries[x].places[y];
+          if (plAll.visited) {
+            visitedTotal++;
+            hasVis = true;
+          }
+          if (plAll.fav) favTotal++;
+        }
+        if (hasVis) countriesVisited++;
+      }
+      document.getElementById("u-total-states-badge").textContent = state.countries.length + " Shtete";
+      document.getElementById("u-chip-vis").textContent = "Të vizituara: " + visitedTotal;
+      document.getElementById("u-chip-countries").textContent = "Shtete me vizita: " + countriesVisited + " / " + state.countries.length;
+      document.getElementById("u-chip-fav").textContent = "Të preferuara: " + favTotal;
+
+      var cVisited = 0;
+      for (var z = 0; z < c.places.length; z++) if (c.places[z].visited) cVisited++;
+      var cPct = c.places.length ? Math.round((cVisited / c.places.length) * 100) : 0;
+
+      var extraTabBox = "";
+      if (state.tab === "kosova") {
+        extraTabBox = "<div style='background:#0f172a;border-left:4px solid #38bdf8;padding:10px;border-radius:8px;font-size:13px;margin:10px 0;'>✈ <strong>Nga Kosova:</strong> " + c.kosovoNote + "</div>";
+      }
+
+      document.getElementById("u-country-card").innerHTML =
+        "<div class='row-between'><h2 style='margin:0;font-size:20px;'>" + c.name + "</h2><span class='badge'>" + c.continent + "</span></div>" +
+        "<p style='color:#94a3b8;font-size:13px;margin:6px 0 8px;'>Kryeqyteti: " + c.capital + " • Valuta: " + c.currency + "</p>" +
+        extraTabBox +
+        "<div style='font-size:13px;color:#cbd5e1;'>Të vizituara në " + c.name + ": " + cVisited + " / " + c.places.length + " (" + cPct + "%)</div>" +
+        "<div class='progress-wrap'><div class='progress-fill' style='width:" + cPct + "%;'></div></div>";
+
+      var q = (document.getElementById("u-search").value || "").toLowerCase().trim();
+      var selectedCat = document.getElementById("u-cat-filter").value;
+      var listEl = document.getElementById("u-places-list");
+      listEl.innerHTML = "";
+
+      var groupedByCity = {};
+      for (var p = 0; p < c.places.length; p++) {
+        var pl = c.places[p];
+        var plCity = pl.city || "Qyteti kryesor";
+        var plCat = pl.cat || "Park / Natyrë";
+        if (state.tab === "vizitat" && !pl.visited) continue;
+        if (state.tab === "preferuar" && !pl.fav) continue;
+        if (curCity !== "ALL" && plCity !== curCity) continue;
+        if (selectedCat !== "ALL" && plCat !== selectedCat) continue;
+        if (q && pl.name.toLowerCase().indexOf(q) === -1 && plCity.toLowerCase().indexOf(q) === -1 && plCat.toLowerCase().indexOf(q) === -1) continue;
+
+        if (!groupedByCity[plCity]) groupedByCity[plCity] = [];
+        groupedByCity[plCity].push({ place: pl, idx: p });
+      }
+
+      var hasAny = false;
+      for (var cityName in groupedByCity) {
+        hasAny = true;
+        var items = groupedByCity[cityName];
+        var cityVisitedCount = 0;
+        for (var cv = 0; cv < items.length; cv++) if (items[cv].place.visited) cityVisitedCount++;
+
+        listEl.innerHTML +=
+          "<div class='city-header'>" +
+            "<span>📍 " + cityName + "</span>" +
+            "<span style='font-size:12px;color:#94a3b8;'>" + cityVisitedCount + " / " + items.length + "</span>" +
+          "</div>";
+
+        for (var idxItem = 0; idxItem < items.length; idxItem++) {
+          var obj = items[idxItem];
+          var pObj = obj.place;
+          listEl.innerHTML +=
+            "<div class='card'>" +
+              "<div class='row-between'>" +
+                "<div>" +
+                  "<strong style='font-size:15px;display:block;'>" + pObj.name + "</strong>" +
+                  "<span class='cat-pill'>" + (pObj.cat || "Atraksion") + "</span>" +
+                "</div>" +
+                "<div class='row-flex'>" +
+                  "<button class='icon-btn " + (pObj.visited ? "active-vis" : "") + "' title='Vizituar' onclick='togglePlaceProp(" + obj.idx + ",\"visited\")'>✓</button>" +
+                  "<button class='icon-btn " + (pObj.fav ? "active-fav" : "") + "' title='Preferuar' onclick='togglePlaceProp(" + obj.idx + ",\"fav\")'>♡</button>" +
+                "</div>" +
+              "</div>" +
+            "</div>";
+        }
+      }
+
+      if (!hasAny) {
+        listEl.innerHTML = "<div class='card' style='color:#94a3b8;'>Nuk u gjet asnjë vend me këtë filtër. Provo të ndryshosh qytetin ose llojin e vendit.</div>";
+      }
+    }
+
+    renderTravel();
+    if (state.tab === "buxheti") {
+      setTravelTab("buxheti");
+    }
+  </script>
+</body>
+</html>
